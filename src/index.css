@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Flip Clock ─────────────────────────────────────────── */
+
+.flip-digit {
+  position: relative;
+  width: 72px;
+  height: 100px;
+  perspective: 400px;
+}
+
+@media (min-width: 640px) {
+  .flip-digit {
+    width: 90px;
+    height: 124px;
+  }
+}
+
+.flip-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background: #1c1c1c;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.flip-half span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  font-size: 72px;
+  font-weight: 200;
+  line-height: 100px;
+  text-align: center;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .flip-half span {
+    font-size: 90px;
+    line-height: 124px;
+  }
+}
+
+/* Top half */
+.flip-top {
+  top: 0;
+  border-radius: 10px 10px 0 0;
+  border-bottom: 1px solid rgba(0,0,0,0.5);
+  background: linear-gradient(180deg, #242424 0%, #1c1c1c 100%);
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.flip-top span {
+  top: 0;
+}
+
+/* Bottom half */
+.flip-bottom {
+  bottom: 0;
+  border-radius: 0 0 10px 10px;
+  border-top: 1px solid rgba(0,0,0,0.6);
+  background: linear-gradient(180deg, #1c1c1c 0%, #181818 100%);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 -1px 0 rgba(255,255,255,0.03);
+}
+
+.flip-bottom span {
+  bottom: 0;
+}
+
+/* Animated overlay cards sit on top */
+.flip-animated {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  z-index: 2;
+}
+
+.flip-animated.flip-top {
+  transform-origin: bottom center;
+}
+
+.flip-animated.flip-bottom {
+  transform-origin: top center;
+}
+
+/* Top card folds away (0 → -90deg) */
+@keyframes fold-away {
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+/* Bottom card unfolds in (90deg → 0) */
+@keyframes unfold-in {
+  0%   { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+.fold-away  { animation: fold-away  0.25s ease-in  forwards; }
+.fold-hidden { transform: rotateX(-90deg); }
+.unfold-in  { animation: unfold-in  0.25s ease-out forwards; }
+.unfold-hidden { transform: rotateX(90deg); }
+
+/* Gap between top and bottom halves (the crease) */
+.flip-digit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: rgba(0,0,0,0.8);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── Settings panel animation ────────────────────────────── */
+
+@keyframes settings-in {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+.animate-settings-in {
+  animation: settings-in 0.2s ease-out forwards;
+}
